@@ -1,3 +1,7 @@
+<%# app/views/users/show.html.erb %>
+
+<p id="notice"><%= notice %></p>
+
 <p>
   <strong>Name:</strong>
   <%= @user.name %>
@@ -7,3 +11,16 @@
   <strong>Email:</strong>
   <%= @user.email %>
 </p>
+
+<!-- Add this section to display profile image -->
+<p>
+  <strong>Profile Image:</strong>
+</p>
+
+<% if @user.profile_image.attached? %>
+  <%= image_tag @user.profile_image %>
+<% else %>
+  <p>No profile image uploaded</p>
+<% end %>
+
+<%= link_to 'Back', users_path %>
